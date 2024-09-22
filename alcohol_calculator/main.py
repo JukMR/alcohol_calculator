@@ -1,18 +1,9 @@
 """This script looks on how much grams of alcohol or water are needed to take a concentration of 96% alcohol and make it 70% alcohol."""
 
 import argparse
-from typing import TypeAlias
 
 from alcohol_calculator.converters import AlcoholConverter, WaterConverter
-
-Grams: TypeAlias = float
-Mililiters: TypeAlias = float
-
-AlcoholMililiters: TypeAlias = Mililiters
-AlcoholGrams: TypeAlias = Grams
-
-WaterMililiters: TypeAlias = Mililiters
-WaterGrams: TypeAlias = Grams
+from alcohol_calculator.types import AlcoholGrams, AlcoholMililiters, Grams, Mililiters, WaterGrams, WaterMililiters
 
 
 def dilution_formula(final_volume_in_ml: Mililiters) -> Mililiters:

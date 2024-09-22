@@ -1,12 +1,14 @@
+from alcohol_calculator.types import Grams, Mililiters
+
 alcohol_density: float = 0.8  # g/ml
 water_density: float = 1  # g/ml
 
 
 class Converter:
-    def __init__(self, density: float) -> None:
+    def __init__(self, density: Grams) -> None:
         self.density = density
 
-    def convert_mass_to_volume(self, mass: float) -> float:
+    def convert_mass_to_volume(self, mass: Grams) -> Grams:
         """Convert the mass of liquid to volume in ml
 
         Args:
@@ -18,7 +20,7 @@ class Converter:
 
         return round(mass / self.density, ndigits=2)
 
-    def convert_volume_to_mass(self, volume: float) -> float:
+    def convert_volume_to_mass(self, volume: Mililiters) -> Mililiters:
         """Convert the volume of liquid to mass in grams
 
         Args:
