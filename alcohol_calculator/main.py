@@ -118,7 +118,12 @@ def main() -> None:
 
     args: argparse.Namespace = parse_args()
 
-    if args.alcohol_mass:
+    if args.total_volume:
+        alcohol_ml, water_ml = calculate_total_volume(final_70_alcohol_in_ml=args.total_volume)
+        print("Alcohol ml needed:", alcohol_ml)
+        print("Water ml needed:", water_ml)
+
+    elif args.alcohol_mass:
         water_mass: float = calculate_from_alcohol_grams(args.alcohol_mass, density_diff=density_diff)
         print("Water mass needed:", water_mass)
     else:
