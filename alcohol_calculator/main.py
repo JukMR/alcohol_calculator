@@ -42,10 +42,14 @@ def alcohol_70_percent_to_grams(volume: Mililiters) -> Grams:
 def calculate_from_alcohol_grams(alcohol_grams: AlcoholGrams) -> WaterGrams:
     """Calculate how much g of water are needed"""
 
-    alcohol_ml: float = AlcoholConverter.convert_mass_to_volume(mass=alcohol_grams)
-    water_ml: float = dilution_formula(alcohol_ml) - alcohol_ml
+    alcohol_ml = AlcoholConverter.convert_mass_to_volume(mass=alcohol_grams)
+    density_diff: float = 70 / 96
+    total_alcohol_ml: Mililiters = alcohol_ml / density_diff
 
-    return WaterConverter.convert_volume_to_mass(volume=water_ml)
+    water_ml: WaterMililiters = total_alcohol_ml * (1 - density_diff)
+    water_g: WaterGrams = WaterConverter.convert_volume_to_mass(volume=water_ml)
+
+    return water_g
 
 
 def calculate_from_water_grams(water_grams: WaterGrams) -> AlcoholGrams:
