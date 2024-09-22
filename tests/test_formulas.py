@@ -4,7 +4,6 @@ from alcohol_calculator.main import (
     calculate_from_alcohol_grams,
     calculate_from_water_grams,
     calculate_total_volume,
-    calculate_total_volume_2,
     calculate_total_volume_in_grams,
     dilution_formula,
 )
@@ -49,8 +48,3 @@ def test_alcohol_70_weigth() -> None:
 def test_total_amount_on_grams() -> None:
     assert calculate_total_volume_in_grams(final_70_alcohol_in_ml=500) == (291.66, 135.42)
     assert calculate_total_volume_in_grams(final_70_alcohol_in_ml=100) == (58.34, 27.08)
-
-
-def calculate_methods_are_the_same() -> None:
-    assert calculate_total_volume(final_70_alcohol_in_ml=500) == calculate_total_volume_2(final_70_alcohol_in_ml=500)
-    assert calculate_total_volume(final_70_alcohol_in_ml=100) == calculate_total_volume_2(final_70_alcohol_in_ml=100)

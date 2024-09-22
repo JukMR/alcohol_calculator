@@ -20,7 +20,9 @@ def dilution_formula(final_volume_in_ml: Mililiters) -> Mililiters:
     alcohol_percentage_target: int = 70
     alcohol_percentage_initial: int = 96
 
-    result: float = (final_volume_in_ml * alcohol_percentage_target) / alcohol_percentage_initial
+    density_diff: float = alcohol_percentage_target / alcohol_percentage_initial
+    result: float = final_volume_in_ml * (density_diff)
+
     return round(result, ndigits=2)
 
 
@@ -82,24 +84,6 @@ def calculate_total_volume(final_70_alcohol_in_ml: Mililiters) -> tuple[AlcoholM
 
     alcohol_ml = round(alcohol_ml, ndigits=2)
     water_ml = round(water_ml, ndigits=2)
-
-    return alcohol_ml, water_ml
-
-
-def calculate_total_volume_2(final_70_alcohol_in_ml: Mililiters) -> tuple[AlcoholMililiters, WaterMililiters]:
-    """Calculate the needed amount of alcohol and water to achive the specific amount in ml
-
-    Args:
-        total_amount_in_ml (float): the total amount in ml
-
-    Returns:
-        tuple[float, float]: tuple containing the amount of alcohol and water in ml
-    """
-
-    density_diff: float = 70 / 96
-
-    alcohol_ml: AlcoholMililiters = final_70_alcohol_in_ml * density_diff
-    water_ml: WaterMililiters = final_70_alcohol_in_ml - alcohol_ml
 
     return alcohol_ml, water_ml
 
