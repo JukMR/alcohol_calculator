@@ -21,8 +21,8 @@ def test_convertion() -> None:
 
 
 def test_calculate() -> None:
-    assert calculate_total_volume(final_amount_in_ml=500) == (364.58, 135.42)
-    assert calculate_total_volume(final_amount_in_ml=100) == (72.92, 27.08)
+    assert calculate_total_volume(final_70_alcohol_in_ml=500) == (364.58, 135.42)
+    assert calculate_total_volume(final_70_alcohol_in_ml=100) == (72.92, 27.08)
 
 
 def test_calculate_from_water_grams() -> None:

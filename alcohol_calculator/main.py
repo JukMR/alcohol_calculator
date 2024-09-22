@@ -57,7 +57,7 @@ def calculate_from_water_grams(water_grams: WaterGrams) -> AlcoholGrams:
     return AlcoholConverter.convert_volume_to_mass(volume=alcohol_ml)
 
 
-def calculate_total_volume(final_amount_in_ml: Mililiters) -> tuple[AlcoholMililiters, WaterMililiters]:
+def calculate_total_volume(final_70_alcohol_in_ml: Mililiters) -> tuple[AlcoholMililiters, WaterMililiters]:
     """Calculate the needed amount of alcohol and water to achive the specific amount in ml
 
     Args:
@@ -67,8 +67,8 @@ def calculate_total_volume(final_amount_in_ml: Mililiters) -> tuple[AlcoholMilil
         tuple[float, float]: tuple containing the amount of alcohol and water in ml
     """
 
-    alcohol_ml: float = dilution_formula(final_amount_in_ml)
-    water_ml: float = final_amount_in_ml - alcohol_ml
+    alcohol_ml: float = dilution_formula(final_70_alcohol_in_ml)
+    water_ml: float = final_70_alcohol_in_ml - alcohol_ml
 
     alcohol_ml = round(alcohol_ml, ndigits=2)
     water_ml = round(water_ml, ndigits=2)
@@ -88,7 +88,7 @@ def calculate_total_volume_in_grams(final_70_alcohol_in_ml: Mililiters) -> tuple
     alcohol_ml: AlcoholMililiters
     water_ml: WaterMililiters
 
-    alcohol_ml, water_ml = calculate_total_volume(final_amount_in_ml=final_70_alcohol_in_ml)
+    alcohol_ml, water_ml = calculate_total_volume(final_70_alcohol_in_ml=final_70_alcohol_in_ml)
 
     alcohol_grams: AlcoholGrams = AlcoholConverter.convert_volume_to_mass(volume=alcohol_ml)
     water_grams: WaterGrams = WaterConverter.convert_volume_to_mass(volume=water_ml)
