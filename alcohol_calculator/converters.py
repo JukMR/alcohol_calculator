@@ -1,4 +1,4 @@
-from alcohol_calculator.types import Grams, Mililiters
+from alcohol_calculator.custom_types import Grams, Mililiters
 
 alcohol_density: float = 0.8  # g/ml
 water_density: float = 1  # g/ml

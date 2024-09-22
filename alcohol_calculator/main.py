@@ -5,7 +5,14 @@ import argparse
 from alcohol_calculator.alcohol_convert_const import density_diff
 from alcohol_calculator.arg_parser import parse_args
 from alcohol_calculator.converters import AlcoholConverter, WaterConverter
-from alcohol_calculator.types import AlcoholGrams, AlcoholMililiters, Grams, Mililiters, WaterGrams, WaterMililiters
+from alcohol_calculator.custom_types import (
+    AlcoholGrams,
+    AlcoholMililiters,
+    Grams,
+    Mililiters,
+    WaterGrams,
+    WaterMililiters,
+)
 
 
 def dilution_formula_from_final_to_initial(ml_alcohol_70: Mililiters, density_diff: float) -> Mililiters:
