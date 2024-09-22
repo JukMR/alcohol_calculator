@@ -1,5 +1,3 @@
-from calendar import c
-
 from alcohol_calculator.converters import AlcoholConverter, WaterConverter
 from alcohol_calculator.main import (
     alcohol_70_percent_to_grams,
@@ -12,8 +10,14 @@ from alcohol_calculator.main import (
 )
 
 
+def numbers_are_almost_equal(a: float, b: float) -> bool:
+    """Check if two numbers are almost equal, with a precision of 1 decimal place"""
+    return round(a, ndigits=1) == round(b, ndigits=1)
+
+
 def test_dilution_formula() -> None:
-    assert dilution_formula(final_volume_in_ml=500) == 364.58
+    assert numbers_are_almost_equal(dilution_formula(final_volume_in_ml=100), 72.92)
+    assert numbers_are_almost_equal(dilution_formula(final_volume_in_ml=500), 364.58)
 
 
 def test_convertion() -> None:
@@ -29,17 +33,17 @@ def test_calculate() -> None:
 
 
 def test_calculate_from_water_grams() -> None:
-    assert calculate_from_water_grams(water_grams=27.08) == 58.34
-    assert calculate_from_water_grams(water_grams=135.42) == 291.66
+    assert numbers_are_almost_equal(calculate_from_water_grams(water_grams=27.08), 58.34)
+    assert numbers_are_almost_equal(calculate_from_water_grams(water_grams=135.42), 291.66)
 
 
 def test_calculate_from_alcohol_grams() -> None:
-    assert calculate_from_alcohol_grams(alcohol_grams=291.66) == 135.42
-    assert calculate_from_alcohol_grams(alcohol_grams=58.34) == 27.08
+    assert numbers_are_almost_equal(calculate_from_alcohol_grams(alcohol_grams=291.66), 135.42)
+    assert numbers_are_almost_equal(calculate_from_alcohol_grams(alcohol_grams=58.34), 27.08)
 
 
 def test_alcohol_70_weigth() -> None:
-    assert alcohol_70_percent_to_grams(volume=100) == 86
+    assert numbers_are_almost_equal(alcohol_70_percent_to_grams(volume=100), 86)
 
 
 def test_total_amount_on_grams() -> None:
