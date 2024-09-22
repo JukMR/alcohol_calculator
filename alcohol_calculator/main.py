@@ -76,6 +76,24 @@ def calculate_total_volume(final_70_alcohol_in_ml: Mililiters) -> tuple[AlcoholM
     return alcohol_ml, water_ml
 
 
+def calculate_total_volume_2(final_70_alcohol_in_ml: Mililiters) -> tuple[AlcoholMililiters, WaterMililiters]:
+    """Calculate the needed amount of alcohol and water to achive the specific amount in ml
+
+    Args:
+        total_amount_in_ml (float): the total amount in ml
+
+    Returns:
+        tuple[float, float]: tuple containing the amount of alcohol and water in ml
+    """
+
+    density_diff: float = 70 / 96
+
+    alcohol_ml: AlcoholMililiters = final_70_alcohol_in_ml * density_diff
+    water_ml: WaterMililiters = final_70_alcohol_in_ml - alcohol_ml
+
+    return alcohol_ml, water_ml
+
+
 def calculate_total_volume_in_grams(final_70_alcohol_in_ml: Mililiters) -> tuple[AlcoholGrams, WaterGrams]:
     """Calculate the needed amount of alcohol and water to achive the specific amount in ml
 
