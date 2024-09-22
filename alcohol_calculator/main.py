@@ -2,12 +2,13 @@
 
 import argparse
 
+from alcohol_calculator.alcohol_convert_const import density_diff
 from alcohol_calculator.arg_parser import parse_args
 from alcohol_calculator.converters import AlcoholConverter, WaterConverter
 from alcohol_calculator.types import AlcoholGrams, AlcoholMililiters, Grams, Mililiters, WaterGrams, WaterMililiters
 
 
-def dilution_formula(final_volume_in_ml: Mililiters) -> Mililiters:
+def dilution_formula_from_final_to_initial(ml_alcohol_70: Mililiters, density_diff: float) -> Mililiters:
     """Calculate how much alcohol of 96 percent is needed to obtain the `desired_volume_in_ml` of 70 percent alcohol.
 
     Args:
@@ -17,13 +18,11 @@ def dilution_formula(final_volume_in_ml: Mililiters) -> Mililiters:
         float: the needed amount of 96% alcohol to make the desired_volume in ml
     """
 
-    alcohol_percentage_target: int = 70
-    alcohol_percentage_initial: int = 96
+    result: float = ml_alcohol_70 * density_diff
 
-    density_diff: float = alcohol_percentage_target / alcohol_percentage_initial
-    result: float = final_volume_in_ml * (density_diff)
+    alcohol_96_ml: AlcoholMililiters = round(result, ndigits=2)
 
-    return round(result, ndigits=2)
+    return alcohol_96_ml
 
 
 def alcohol_70_percent_to_grams(volume: Mililiters) -> Grams:
@@ -42,11 +41,10 @@ def alcohol_70_percent_to_grams(volume: Mililiters) -> Grams:
     return water_amount_grams + alcohol_amount_grams
 
 
-def calculate_from_alcohol_grams(alcohol_grams: AlcoholGrams) -> WaterGrams:
+def calculate_from_alcohol_grams(alcohol_grams: AlcoholGrams, density_diff: float) -> WaterGrams:
     """Calculate how much g of water are needed"""
 
     alcohol_ml = AlcoholConverter.convert_mass_to_volume(mass=alcohol_grams)
-    density_diff: float = 70 / 96
     total_alcohol_ml: Mililiters = alcohol_ml / density_diff
 
     water_ml: WaterMililiters = total_alcohol_ml * (1 - density_diff)
@@ -55,12 +53,10 @@ def calculate_from_alcohol_grams(alcohol_grams: AlcoholGrams) -> WaterGrams:
     return water_g
 
 
-def calculate_from_water_grams(water_grams: WaterGrams) -> AlcoholGrams:
+def calculate_from_water_grams(water_grams: WaterGrams, density_diff: float) -> AlcoholGrams:
     """Calculate how much g of alcohol are needed from the given amount of water"""
 
     water_ml: WaterMililiters = water_grams  # because the density of water is 1 g/ml
-
-    density_diff: float = 70 / 96
 
     total_alcohol_70_in_ml: Mililiters = water_ml / (1 - density_diff)
 
@@ -79,7 +75,9 @@ def calculate_total_volume(final_70_alcohol_in_ml: Mililiters) -> tuple[AlcoholM
         tuple[float, float]: tuple containing the amount of alcohol and water in ml
     """
 
-    alcohol_ml: float = dilution_formula(final_70_alcohol_in_ml)
+    alcohol_ml: float = dilution_formula_from_final_to_initial(
+        ml_alcohol_70=final_70_alcohol_in_ml, density_diff=density_diff
+    )
     water_ml: float = final_70_alcohol_in_ml - alcohol_ml
 
     alcohol_ml = round(alcohol_ml, ndigits=2)
@@ -114,10 +112,10 @@ def main() -> None:
     args: argparse.Namespace = parse_args()
 
     if args.alcohol_mass:
-        water_mass: float = calculate_from_alcohol_grams(args.alcohol_mass)
+        water_mass: float = calculate_from_alcohol_grams(args.alcohol_mass, density_diff=density_diff)
         print("Water mass needed:", water_mass)
     else:
-        alcohol_mass: float = calculate_from_water_grams(args.water_mass)
+        alcohol_mass: float = calculate_from_water_grams(args.water_mass, density_diff=density_diff)
         print("Alcohol mass needed:", alcohol_mass)
 
 
