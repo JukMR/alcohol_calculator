@@ -1,0 +1,100 @@
+"""This script looks on how much grams of alcohol or water are needed to take a concentration of 96% alcohol and make it 70% alcohol."""
+
+import argparse
+
+from alcohol_calculator.converters import AlcoholConverter, WaterConverter
+
+
+def dilution_formula(desired_volume_in_ml: float) -> float:
+    """Calculate how much alcohol of 96 percent is needed to obtain the `desired_volume_in_ml` of 70 percent alcohol.
+
+    Args:
+
+    Returns:
+        float: the needed amount of 96% alcohol to make the desired_volume in ml
+    """
+
+    alcohol_percentage_target: int = 70
+    alcohol_percentage_initial: int = 96
+
+    result: float = (desired_volume_in_ml * alcohol_percentage_target) / alcohol_percentage_initial
+    return round(result, ndigits=2)
+
+
+def alcohol_70_percent_to_grams(volume: float) -> float:
+    """Convert the volume of 70% alcohol to grams
+
+    Args:
+        volume (float): the volume of 70% alcohol in ml
+
+    Returns:
+        float: the mass of 70% alcohol in grams
+    """
+
+    water_amount_grams = volume * 0.3 * 1  # 30% of water and a density of 1 g/ml
+    alcohol_amount_grams = volume * 0.7 * 0.8  # 70% of alcohol and a density of 0.8 g/ml
+
+    return water_amount_grams + alcohol_amount_grams
+
+
+def calculate_from_alcohol_grams(alcohol_grams: float) -> float:
+    """Calculate how much g of water are needed"""
+
+    alcohol_ml: float = AlcoholConverter.convert_mass_to_volume(mass=alcohol_grams)
+    water_ml: float = dilution_formula(alcohol_ml) - alcohol_ml
+
+    return WaterConverter.convert_volume_to_mass(volume=water_ml)
+
+
+def calculate_from_water_grams(water_grams: float) -> float:
+    """Calculate how much g of alcohol are needed from the given amount of water"""
+
+    water_ml: float = WaterConverter.convert_mass_to_volume(mass=water_grams)
+    alcohol_ml: float = dilution_formula(water_ml) - water_ml
+
+    return AlcoholConverter.convert_volume_to_mass(volume=alcohol_ml)
+
+
+def calculate_total_volume(total_amount_in_ml: float) -> tuple[float, float]:
+    """Calculate the needed amount of alcohol and water to achive the specific amount in ml
+
+
+    Args:
+        total_amount_in_ml (float): the total amount in ml
+    Returns:
+        tuple[float, float]: tuple containing the amount of alcohol and water in ml
+    """
+
+    alcohol_ml: float = dilution_formula(total_amount_in_ml)
+    water_ml: float = total_amount_in_ml - alcohol_ml
+
+    alcohol_ml = round(alcohol_ml, ndigits=2)
+    water_ml = round(water_ml, ndigits=2)
+
+    return alcohol_ml, water_ml
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(
+        description="Calculate how much grams of alcohol or water are needed to take a concentration of 96% alcohol and make it 70% alcohol."
+    )
+    parser.add_argument("--alcohol_mass", type=float, help="Mass of alcohol in grams")
+    parser.add_argument("--water_mass", type=float, help="Mass of water in grams")
+    args = parser.parse_args()
+
+    if args.alcohol_mass and args.water_mass:
+        raise ValueError("Please provide either alcohol_mass or water_mass, not both")
+
+    if not args.alcohol_mass and not args.water_mass:
+        raise ValueError("Please provide either alcohol_mass or water_mass")
+
+    if args.alcohol_mass:
+        water_mass: float = calculate_from_alcohol_grams(args.alcohol_mass)
+        print("Water mass needed:", water_mass)
+    else:
+        alcohol_mass: float = calculate_from_water_grams(args.water_mass)
+        print("Alcohol mass needed:", alcohol_mass)
+
+
+if __name__ == "__main__":
+    main()
