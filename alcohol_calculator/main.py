@@ -120,8 +120,11 @@ def main() -> None:
 
     if args.total_volume:
         alcohol_ml, water_ml = calculate_total_volume(final_70_alcohol_in_ml=args.total_volume)
-        print("Alcohol ml needed:", alcohol_ml)
-        print("Water ml needed:", water_ml)
+        print(f"Alcohol ml needed: {alcohol_ml} ml")
+        print(f"Water ml needed: {water_ml} ml")
+        alcohol_grams, water_grams = calculate_total_volume_in_grams(final_70_alcohol_in_ml=args.total_volume)
+        print(f"Alcohol grams needed: {alcohol_grams} g")
+        assert water_ml == water_grams
 
     elif args.alcohol_mass:
         water_mass: float = calculate_from_alcohol_grams(args.alcohol_mass, density_diff=density_diff)
