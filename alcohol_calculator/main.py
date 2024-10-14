@@ -120,18 +120,35 @@ def main() -> None:
 
     if args.total_volume:
         alcohol_ml, water_ml = calculate_total_volume(final_70_alcohol_in_ml=args.total_volume)
-        print(f"Alcohol ml needed: {alcohol_ml} ml")
+        print(f"Alcohol 96% ml needed: {alcohol_ml} ml")
         print(f"Water ml needed: {water_ml} ml")
         alcohol_grams, water_grams = calculate_total_volume_in_grams(final_70_alcohol_in_ml=args.total_volume)
-        print(f"Alcohol grams needed: {alcohol_grams} g")
+        print(f"Alcohol 96% grams needed: {alcohol_grams} g")
         assert water_ml == water_grams
 
     elif args.alcohol_mass:
         water_mass: float = calculate_from_alcohol_grams(args.alcohol_mass, density_diff=density_diff)
-        print("Water mass needed:", water_mass)
+        print(f"Water mass needed: {water_mass} g")
+
+        total_mass: float = args.alcohol_mass + water_mass
+        print(f"Total mass is going to be : {total_mass} g")
+
+        alcohol_ml: float = AlcoholConverter.convert_mass_to_volume(mass=args.alcohol_mass)
+        total_ml: float = water_mass + alcohol_ml
+
+        print(f"Total volume is going to be: {total_ml} ml")
     else:
         alcohol_mass: float = calculate_from_water_grams(args.water_mass, density_diff=density_diff)
-        print("Alcohol mass needed:", alcohol_mass)
+        print(f"Alcohol 96% mass needed: {alcohol_mass}")
+
+        total_mass: float = args.water_mass + alcohol_mass
+        print(f"Total mass is going to be : {total_mass} g")
+
+        water_ml: float = WaterConverter.convert_mass_to_volume(mass=args.water_mass)
+        alcohol_ml: float = AlcoholConverter.convert_mass_to_volume(mass=alcohol_mass)
+
+        total_ml: float = water_ml + alcohol_ml
+        print(f"Total volume is going to be: {total_ml} ml")
 
 
 if __name__ == "__main__":
