@@ -23,7 +23,7 @@ def dilution_formula_from_final_to_initial(ml_alcohol_70: Mililiters, density_di
 
     result: float = ml_alcohol_70 * density_diff
 
-    alcohol_96_ml: AlcoholMililiters = round(result, ndigits=2)
+    alcohol_96_ml: AlcoholMililiters = result
 
     return alcohol_96_ml
 
@@ -102,9 +102,6 @@ def calculate_total_volume(final_70_alcohol_in_ml: Mililiters) -> tuple[AlcoholM
     )
     water_ml: float = final_70_alcohol_in_ml - alcohol_ml
 
-    alcohol_ml = round(alcohol_ml, ndigits=2)
-    water_ml = round(water_ml, ndigits=2)
-
     return alcohol_ml, water_ml
 
 
@@ -128,6 +125,11 @@ def calculate_total_volume_in_grams(final_70_alcohol_in_ml: Mililiters) -> tuple
     return alcohol_grams, water_grams
 
 
+def round_method(value: float, ndigits: int = 2) -> float:
+    # return round(value, ndigits=ndigits)
+    return value
+
+
 def print_message(result: Results) -> None:
     """Print the message with the amount of alcohol and water needed"""
 
@@ -136,6 +138,6 @@ def print_message(result: Results) -> None:
     water_g: WaterGrams = result.water_mass
     water_ml: WaterMililiters = result.water_ml
 
-    print(f"Alcohol 96% needed: {alcohol_g} g, {alcohol_ml} ml")
-    print(f"Water needed: {water_g} g, {water_ml} ml")
-    print(f"Total is going to be: {alcohol_g + water_g} g, {alcohol_ml + water_ml} ml")
+    print(f"Alcohol 96% needed: {round_method(alcohol_g)} g, {round_method(alcohol_ml)} ml")
+    print(f"Water needed: {round_method(water_g)} g, {round_method(water_ml)} ml")
+    print(f"Total is going to be: {round_method(alcohol_g + water_g)} g, {round_method(alcohol_ml + water_ml)} ml")

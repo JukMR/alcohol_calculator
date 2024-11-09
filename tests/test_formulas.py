@@ -1,3 +1,5 @@
+import pytest
+
 from alcohol_calculator.alcohol_convert_const import DENSITY_DIFF
 from alcohol_calculator.calculation_functions import (
     alcohol_70_percent_to_grams,
@@ -15,12 +17,17 @@ def numbers_are_almost_equal(a: float, b: float) -> bool:
     return round(a, ndigits=1) == round(b, ndigits=1)
 
 
-def test_dilution_formula() -> None:
+@pytest.mark.parametrize(
+    "ml_alcohol_70, expected_alcohol_ml",
+    [
+        (100, 72.92),
+        (500, 364.58),
+    ],
+)
+def test_dilution_formula(ml_alcohol_70: float, expected_alcohol_ml: float) -> None:
     assert numbers_are_almost_equal(
-        dilution_formula_from_final_to_initial(ml_alcohol_70=100, density_diff=DENSITY_DIFF), 72.92
-    )
-    assert numbers_are_almost_equal(
-        dilution_formula_from_final_to_initial(ml_alcohol_70=500, density_diff=DENSITY_DIFF), 364.58
+        dilution_formula_from_final_to_initial(ml_alcohol_70=ml_alcohol_70, density_diff=DENSITY_DIFF),
+        expected_alcohol_ml,
     )
 
 
@@ -31,27 +38,57 @@ def test_convertion() -> None:
     assert WaterConverter.convert_volume_to_mass(volume=1000) == 1000
 
 
-def test_calculate() -> None:
-    assert calculate_total_volume(final_70_alcohol_in_ml=500) == (364.58, 135.42)
-    assert calculate_total_volume(final_70_alcohol_in_ml=100) == (72.92, 27.08)
+@pytest.mark.parametrize(
+    "final_70_alcohol_ml, expected_alcohol_ml, expected_water_ml",
+    [
+        (500, 364.58, 135.42),
+        (100, 72.92, 27.08),
+    ],
+)
+def test_calculate(final_70_alcohol_ml: float, expected_alcohol_ml: float, expected_water_ml: float) -> None:
+    assert numbers_are_almost_equal(expected_alcohol_ml + expected_water_ml, final_70_alcohol_ml), "Bad input test data"
+
+    alcohol_ml, water_ml = calculate_total_volume(final_70_alcohol_in_ml=final_70_alcohol_ml)
+    assert (round(alcohol_ml, ndigits=2), round(water_ml, ndigits=2)) == (expected_alcohol_ml, expected_water_ml)
 
 
-def test_calculate_from_water_grams() -> None:
-    assert numbers_are_almost_equal(calculate_from_water_grams(water_grams=27.08, density_diff=DENSITY_DIFF), 58.34)
-    assert numbers_are_almost_equal(calculate_from_water_grams(water_grams=135.42, density_diff=DENSITY_DIFF), 291.66)
-
-
-def test_calculate_from_alcohol_grams() -> None:
+@pytest.mark.parametrize(
+    "water_g, expected_alcohol_g",
+    [
+        (27.08, 58.34),
+        (135.42, 291.66),
+    ],
+)
+def test_calculate_from_water_grams(water_g: float, expected_alcohol_g: float) -> None:
     assert numbers_are_almost_equal(
-        calculate_from_alcohol_grams(alcohol_grams=291.66, density_diff=DENSITY_DIFF), 135.42
+        calculate_from_water_grams(water_grams=water_g, density_diff=DENSITY_DIFF), expected_alcohol_g
     )
-    assert numbers_are_almost_equal(calculate_from_alcohol_grams(alcohol_grams=58.34, density_diff=DENSITY_DIFF), 27.08)
+
+
+@pytest.mark.parametrize(
+    "alcohol_g, expected_water_g",
+    [
+        (291.66, 135.42),
+        (58.34, 27.08),
+    ],
+)
+def test_calculate_from_alcohol_grams(alcohol_g: float, expected_water_g: float) -> None:
+    assert numbers_are_almost_equal(
+        calculate_from_alcohol_grams(alcohol_grams=alcohol_g, density_diff=DENSITY_DIFF), expected_water_g
+    )
 
 
 def test_alcohol_70_weigth() -> None:
     assert numbers_are_almost_equal(alcohol_70_percent_to_grams(volume=100), 86)
 
 
-def test_total_amount_on_grams() -> None:
-    assert calculate_total_volume_in_grams(final_70_alcohol_in_ml=500) == (291.66, 135.42)
-    assert calculate_total_volume_in_grams(final_70_alcohol_in_ml=100) == (58.34, 27.08)
+@pytest.mark.parametrize(
+    "total_volume, expected_alcohol_g, expected_water_g",
+    [
+        (100, 58.33, 27.08),
+        (500, 291.67, 135.42),
+    ],
+)
+def test_total_amount_on_grams(total_volume: float, expected_alcohol_g: float, expected_water_g: float) -> None:
+    alcohol_g, water_g = calculate_total_volume_in_grams(final_70_alcohol_in_ml=total_volume)
+    assert (round(alcohol_g, ndigits=2), round(water_g, ndigits=2)) == (expected_alcohol_g, expected_water_g)

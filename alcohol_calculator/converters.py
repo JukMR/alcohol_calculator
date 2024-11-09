@@ -25,7 +25,7 @@ class Converter:
         if mass is None:
             raise ValueError("The mass should not be None")
 
-        return round(mass / self.density, ndigits=2)
+        return mass / self.density
 
     def convert_volume_to_mass(self, volume: Mililiters) -> Mililiters:
         """Convert the volume of liquid to mass in grams
@@ -37,7 +37,7 @@ class Converter:
             float: the mass of liquid in grams
         """
 
-        return round(volume * self.density, ndigits=2)
+        return volume * self.density
 
 
 AlcoholConverter = Converter(density=alcohol_density)

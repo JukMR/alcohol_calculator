@@ -1,6 +1,7 @@
 """This script looks on how much grams of alcohol or water are needed to take a concentration of 96% alcohol and make it 70% alcohol."""  # pylint: disable=line-too-long
 
 import argparse
+from typing import Final
 
 from alcohol_calculator.alcohol_convert_const import DENSITY_DIFF
 from alcohol_calculator.arg_parser import parse_args
@@ -34,7 +35,13 @@ class Parser:
 
     @staticmethod
     def _handle_total_grams(total_grams: Grams) -> Results:
-        raise NotImplementedError("This feature is not implemented yet")
+        MAGIC_CONSTANT: Final[float] = 0.3170731707317073  # this is the percentage of water in 70% alcohol
+        water_grams = total_grams * MAGIC_CONSTANT
+        alcohol_grams = total_grams - water_grams
+        water_ml = water_grams
+        alcohol_ml = AlcoholConverter.convert_mass_to_volume(mass=alcohol_grams)
+
+        return Results(alcohol_ml=alcohol_ml, alcohol_grams=alcohol_grams, water_ml=water_ml, water_mass=water_grams)
 
     @staticmethod
     def _handle_alcohol_mass(alcohol_mass: AlcoholGrams) -> Results:
