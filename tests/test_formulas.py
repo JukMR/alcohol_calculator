@@ -1,6 +1,5 @@
 from alcohol_calculator.alcohol_convert_const import density_diff
-from alcohol_calculator.converters import AlcoholConverter, WaterConverter
-from alcohol_calculator.main import (
+from alcohol_calculator.calculation_functions import (
     alcohol_70_percent_to_grams,
     calculate_from_alcohol_grams,
     calculate_from_water_grams,
@@ -8,6 +7,7 @@ from alcohol_calculator.main import (
     calculate_total_volume_in_grams,
     dilution_formula_from_final_to_initial,
 )
+from alcohol_calculator.converters import AlcoholConverter, WaterConverter
 
 
 def numbers_are_almost_equal(a: float, b: float) -> bool:
@@ -27,7 +27,7 @@ def test_dilution_formula() -> None:
 def test_convertion() -> None:
     assert AlcoholConverter.convert_mass_to_volume(mass=100) == 125
     assert AlcoholConverter.convert_volume_to_mass(volume=125) == 100
-    assert WaterConverter.convert_mass_to_volume(mass=100) == 100
+    assert WaterConverter.convert_mass_to_volume(mass=300) == 300
     assert WaterConverter.convert_volume_to_mass(volume=1000) == 1000
 
 

@@ -17,6 +17,11 @@ class Converter:
         Returns:
             float: the volume of liquid in ml
         """
+        if self.density == 0:
+            raise ValueError("Density cannot be zero")
+
+        if mass is None:
+            raise ValueError("The mass should not be None")
 
         return round(mass / self.density, ndigits=2)
 
