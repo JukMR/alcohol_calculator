@@ -1,4 +1,4 @@
-from alcohol_calculator.alcohol_convert_const import density_diff
+from alcohol_calculator.alcohol_convert_const import DENSITY_DIFF
 from alcohol_calculator.calculation_functions import (
     alcohol_70_percent_to_grams,
     calculate_from_alcohol_grams,
@@ -17,10 +17,10 @@ def numbers_are_almost_equal(a: float, b: float) -> bool:
 
 def test_dilution_formula() -> None:
     assert numbers_are_almost_equal(
-        dilution_formula_from_final_to_initial(ml_alcohol_70=100, density_diff=density_diff), 72.92
+        dilution_formula_from_final_to_initial(ml_alcohol_70=100, density_diff=DENSITY_DIFF), 72.92
     )
     assert numbers_are_almost_equal(
-        dilution_formula_from_final_to_initial(ml_alcohol_70=500, density_diff=density_diff), 364.58
+        dilution_formula_from_final_to_initial(ml_alcohol_70=500, density_diff=DENSITY_DIFF), 364.58
     )
 
 
@@ -37,15 +37,15 @@ def test_calculate() -> None:
 
 
 def test_calculate_from_water_grams() -> None:
-    assert numbers_are_almost_equal(calculate_from_water_grams(water_grams=27.08, density_diff=density_diff), 58.34)
-    assert numbers_are_almost_equal(calculate_from_water_grams(water_grams=135.42, density_diff=density_diff), 291.66)
+    assert numbers_are_almost_equal(calculate_from_water_grams(water_grams=27.08, density_diff=DENSITY_DIFF), 58.34)
+    assert numbers_are_almost_equal(calculate_from_water_grams(water_grams=135.42, density_diff=DENSITY_DIFF), 291.66)
 
 
 def test_calculate_from_alcohol_grams() -> None:
     assert numbers_are_almost_equal(
-        calculate_from_alcohol_grams(alcohol_grams=291.66, density_diff=density_diff), 135.42
+        calculate_from_alcohol_grams(alcohol_grams=291.66, density_diff=DENSITY_DIFF), 135.42
     )
-    assert numbers_are_almost_equal(calculate_from_alcohol_grams(alcohol_grams=58.34, density_diff=density_diff), 27.08)
+    assert numbers_are_almost_equal(calculate_from_alcohol_grams(alcohol_grams=58.34, density_diff=DENSITY_DIFF), 27.08)
 
 
 def test_alcohol_70_weigth() -> None:

@@ -1,10 +1,11 @@
-from alcohol_calculator.alcohol_convert_const import density_diff as density_diff_import
+from alcohol_calculator.alcohol_convert_const import DENSITY_DIFF
 from alcohol_calculator.converters import AlcoholConverter, WaterConverter
 from alcohol_calculator.custom_types import (
     AlcoholGrams,
     AlcoholMililiters,
     Grams,
     Mililiters,
+    Results,
     WaterGrams,
     WaterMililiters,
 )
@@ -97,7 +98,7 @@ def calculate_total_volume(final_70_alcohol_in_ml: Mililiters) -> tuple[AlcoholM
     """
 
     alcohol_ml: float = dilution_formula_from_final_to_initial(
-        ml_alcohol_70=final_70_alcohol_in_ml, density_diff=density_diff_import
+        ml_alcohol_70=final_70_alcohol_in_ml, density_diff=DENSITY_DIFF
     )
     water_ml: float = final_70_alcohol_in_ml - alcohol_ml
 
@@ -127,8 +128,13 @@ def calculate_total_volume_in_grams(final_70_alcohol_in_ml: Mililiters) -> tuple
     return alcohol_grams, water_grams
 
 
-def print_message(alcohol_ml: Mililiters, alcohol_g: Grams, water_ml: Mililiters, water_g: Grams) -> None:
+def print_message(result: Results) -> None:
     """Print the message with the amount of alcohol and water needed"""
+
+    alcohol_g: AlcoholGrams = result.alcohol_grams
+    alcohol_ml: AlcoholMililiters = result.alcohol_ml
+    water_g: WaterGrams = result.water_mass
+    water_ml: WaterMililiters = result.water_ml
 
     print(f"Alcohol 96% needed: {alcohol_g} g, {alcohol_ml} ml")
     print(f"Water needed: {water_g} g, {water_ml} ml")
