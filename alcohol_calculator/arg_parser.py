@@ -2,8 +2,9 @@ import argparse
 
 
 def parse_args() -> argparse.Namespace:
+    """Parse command line arguments"""
     parser = argparse.ArgumentParser(
-        description="Calculate how much grams of alcohol or water are needed to take a concentration of 96% alcohol and make it 70% alcohol."
+        description="Calculate how much grams of alcohol or water are needed to take a concentration of 96% alcohol and make it 70% alcohol."  # pylint: disable=line-too-long
     )
 
     group = parser.add_mutually_exclusive_group(required=True)

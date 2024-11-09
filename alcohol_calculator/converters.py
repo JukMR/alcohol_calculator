@@ -5,6 +5,8 @@ water_density: float = 1  # g/ml
 
 
 class Converter:
+    """Class to convert mass to volume and volume to mass"""
+
     def __init__(self, density: Grams) -> None:
         self.density = density
 

@@ -1,4 +1,4 @@
-"""This script looks on how much grams of alcohol or water are needed to take a concentration of 96% alcohol and make it 70% alcohol."""
+"""This script looks on how much grams of alcohol or water are needed to take a concentration of 96% alcohol and make it 70% alcohol."""  # pylint: disable=line-too-long
 
 import argparse
 
