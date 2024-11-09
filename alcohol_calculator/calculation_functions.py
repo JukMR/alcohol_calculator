@@ -126,8 +126,7 @@ def calculate_total_volume_in_grams(final_70_alcohol_in_ml: Mililiters) -> tuple
 
 
 def round_method(value: float, ndigits: int = 2) -> float:
-    # return round(value, ndigits=ndigits)
-    return value
+    return round(value, ndigits=ndigits)
 
 
 def print_message(result: Results) -> None:

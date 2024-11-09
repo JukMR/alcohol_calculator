@@ -35,8 +35,8 @@ class Parser:
 
     @staticmethod
     def _handle_total_grams(total_grams: Grams) -> Results:
-        MAGIC_CONSTANT: Final[float] = 0.3170731707317073  # this is the percentage of water in 70% alcohol
-        water_grams = total_grams * MAGIC_CONSTANT
+        magic_constant: Final[float] = 0.3170731707317073  # this is the percentage of water in 70% alcohol
+        water_grams = total_grams * magic_constant
         alcohol_grams = total_grams - water_grams
         water_ml = water_grams
         alcohol_ml = AlcoholConverter.convert_mass_to_volume(mass=alcohol_grams)

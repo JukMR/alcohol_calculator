@@ -10,6 +10,8 @@ from alcohol_calculator.calculation_functions import (
     dilution_formula_from_final_to_initial,
 )
 from alcohol_calculator.converters import AlcoholConverter, WaterConverter
+from alcohol_calculator.custom_types import Results
+from alcohol_calculator.main import Parser
 
 
 def numbers_are_almost_equal(a: float, b: float) -> bool:
@@ -92,3 +94,14 @@ def test_alcohol_70_weigth() -> None:
 def test_total_amount_on_grams(total_volume: float, expected_alcohol_g: float, expected_water_g: float) -> None:
     alcohol_g, water_g = calculate_total_volume_in_grams(final_70_alcohol_in_ml=total_volume)
     assert (round(alcohol_g, ndigits=2), round(water_g, ndigits=2)) == (expected_alcohol_g, expected_water_g)
+
+
+def test_total_amount_on_ml_equal_on_grams() -> None:
+    parser_instance: Parser = Parser()
+    result_grams: Results = parser_instance._handle_total_grams(total_grams=10)
+    result_ml: Results = parser_instance._handle_total_volume(total_volume=11.71)
+
+    assert round(result_grams.alcohol_grams, 2) == round(result_ml.alcohol_grams, 2)
+    assert round(result_grams.water_mass, 2) == round(result_ml.water_mass, 2)
+    assert round(result_grams.alcohol_ml, 2) == round(result_ml.alcohol_ml, 2)
+    assert round(result_grams.water_ml, 2) == round(result_ml.water_ml, 2)
