@@ -97,10 +97,17 @@ def test_total_amount_on_grams(total_volume: float, expected_alcohol_g: float, e
     assert (round(alcohol_g, ndigits=2), round(water_g, ndigits=2)) == (expected_alcohol_g, expected_water_g)
 
 
-def test_total_amount_on_ml_equal_on_grams() -> None:
+@pytest.mark.parametrize(
+    "total_grams, total_volume",
+    [
+        (10, 11.71),
+        (100, 117.07),
+    ],
+)
+def test_total_amount_on_ml_equal_on_grams(total_grams: float, total_volume: float) -> None:
     parser_instance: Parser = Parser()
-    result_grams: Results = parser_instance._handle_total_grams(total_grams=10)
-    result_ml: Results = parser_instance._handle_total_volume(total_volume=11.71)
+    result_grams: Results = parser_instance._handle_total_grams(total_grams=total_grams)
+    result_ml: Results = parser_instance._handle_total_volume(total_volume=total_volume)
 
     assert numbers_are_almost_equal(result_grams.alcohol_grams, result_ml.alcohol_grams)
     assert numbers_are_almost_equal(result_grams.water_mass, result_ml.water_mass)
