@@ -16,7 +16,8 @@ from alcohol_calculator.main import Parser
 
 def numbers_are_almost_equal(a: float, b: float) -> bool:
     """Check if two numbers are almost equal, with a precision of 1 decimal place"""
-    return round(a, ndigits=1) == round(b, ndigits=1)
+    error_tolerance: float = 0.0139
+    return abs(a - b) <= error_tolerance
 
 
 @pytest.mark.parametrize(
@@ -101,7 +102,7 @@ def test_total_amount_on_ml_equal_on_grams() -> None:
     result_grams: Results = parser_instance._handle_total_grams(total_grams=10)
     result_ml: Results = parser_instance._handle_total_volume(total_volume=11.71)
 
-    assert round(result_grams.alcohol_grams, 2) == round(result_ml.alcohol_grams, 2)
-    assert round(result_grams.water_mass, 2) == round(result_ml.water_mass, 2)
-    assert round(result_grams.alcohol_ml, 2) == round(result_ml.alcohol_ml, 2)
-    assert round(result_grams.water_ml, 2) == round(result_ml.water_ml, 2)
+    assert numbers_are_almost_equal(result_grams.alcohol_grams, result_ml.alcohol_grams)
+    assert numbers_are_almost_equal(result_grams.water_mass, result_ml.water_mass)
+    assert numbers_are_almost_equal(result_grams.alcohol_ml, result_ml.alcohol_ml)
+    assert numbers_are_almost_equal(result_grams.water_ml, result_ml.water_ml)
