@@ -137,6 +137,6 @@ def print_message(result: Results) -> None:
     water_g: WaterGrams = result.water_mass
     water_ml: WaterMililiters = result.water_ml
 
-    print(f"Alcohol 96% needed: {round_method(alcohol_g)} g, {round_method(alcohol_ml)} ml")
-    print(f"Water needed: {round_method(water_g)} g, {round_method(water_ml)} ml")
+    print(f"🍺 Alcohol 96% needed: {round_method(alcohol_g)} g, {round_method(alcohol_ml)} ml")
+    print(f"💧 Water needed: {round_method(water_g)} g, {round_method(water_ml)} ml")
     print(f"Total is going to be: {round_method(alcohol_g + water_g)} g, {round_method(alcohol_ml + water_ml)} ml")
