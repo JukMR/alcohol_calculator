@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alcohol Dilution Calculator</title>
+</head>
+<body>
+    <h1>Alcohol Dilution Calculator</h1>
+    <form action="/calculate" method="POST" id="calculation-form">
+        <label for="calculation_type">Choose a calculation type:</label>
+        <select name="calculation_type" id="calculation_type" required>
+            <option value="total_volume">Total Volume (ml)</option>
+            <option value="total_mass">Total Mass (g)</option>
+            <option value="alcohol_mass">Alcohol Mass (g)</option>
+            <option value="alcohol_ml">Alcohol Volume (ml)</option>
+            <option value="water_mass">Water Mass (g)</option>
+            <option value="water_ml">Water Volume (ml)</option>
+        </select>
+        <br><br>
+        <label for="value">Enter value:</label>
+        <input type="number" name="value" id="value" step="any" required>
+        <br><br>
+        <button type="submit">Calculate</button>
+    </form>
+    <div id="result"></div>
+    <script>
+        const form = document.getElementById('calculation-form');
+        form.onsubmit = async (e) => {
+            e.preventDefault();
+            const formData = new FormData(form);
+            const response = await fetch('/calculate', {
+                method: 'POST',
+                body: formData
+            });
+            const resultDiv = document.getElementById('result');
+            const data = await response.json();
+            if (data.status === 'success') {
+                resultDiv.innerHTML = `<pre>${JSON.stringify(data.result, null, 2)}</pre>`;
+            } else {
+                resultDiv.innerHTML = `<p style="color: red;">Error: ${data.message}</p>`;
+            }
+        };
+    </script>
+</body>
+</html>
+
