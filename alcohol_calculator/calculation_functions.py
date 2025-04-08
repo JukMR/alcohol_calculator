@@ -5,7 +5,6 @@ from alcohol_calculator.custom_types import (
     AlcoholMililiters,
     Grams,
     Mililiters,
-    Results,
     WaterGrams,
     WaterMililiters,
 )

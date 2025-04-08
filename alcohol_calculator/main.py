@@ -105,13 +105,9 @@ class Parser:
         total_grams = alcohol_g + water_g
         total_ml = alcohol_ml + water_ml
 
-        print(f"🍺 Alcohol 96% needed: {self.round_method(alcohol_g)} g, {self.round_method(alcohol_ml)} ml")
-        print(f"💧 Water needed: {self.round_method(water_g)} g, {self.round_method(water_ml)} ml")
-        print(f"Total is going to be: {self.round_method(total_grams)} g, {self.round_method(total_ml)} ml")
-
-    @staticmethod
-    def round_method(value: float, ndigits: int = 2) -> float:
-        return round(value, ndigits=ndigits)
+        print(f"🍺 Alcohol 96% needed: {round(alcohol_g, 2)} g, {round(alcohol_ml, 2)} ml")
+        print(f"💧 Water needed: {round(water_g, 2)} g, {round(water_ml, 2)} ml")
+        print(f"Total is going to be: {round(total_grams, 2)} g, {round(total_ml, 2)} ml")
 
 
 def main() -> None:
