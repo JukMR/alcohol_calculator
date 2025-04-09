@@ -11,7 +11,6 @@ from alcohol_calculator.calculation_functions import (
     calculate_from_water_grams,
     calculate_total_volume,
     calculate_total_volume_in_grams,
-    print_message,
 )
 from alcohol_calculator.converters import AlcoholConverter, WaterConverter
 from alcohol_calculator.custom_types import (
@@ -25,16 +24,16 @@ from alcohol_calculator.custom_types import (
 )
 
 
-class Parser:
+class Handler:
     @staticmethod
-    def _handle_total_volume(total_volume: Mililiters) -> Results:
+    def handle_total_volume(total_volume: Mililiters) -> Results:
         alcohol_ml, water_ml = calculate_total_volume(final_70_alcohol_in_ml=total_volume)
         alcohol_grams, water_mass = calculate_total_volume_in_grams(final_70_alcohol_in_ml=total_volume)
 
         return Results(alcohol_ml=alcohol_ml, alcohol_grams=alcohol_grams, water_ml=water_ml, water_mass=water_mass)
 
     @staticmethod
-    def _handle_total_grams(total_grams: Grams) -> Results:
+    def handle_total_grams(total_grams: Grams) -> Results:
         magic_constant: Final[float] = 0.3170731707317073  # this is the percentage of water in 70% alcohol
         water_grams = total_grams * magic_constant
         alcohol_grams = total_grams - water_grams
@@ -44,7 +43,7 @@ class Parser:
         return Results(alcohol_ml=alcohol_ml, alcohol_grams=alcohol_grams, water_ml=water_ml, water_mass=water_grams)
 
     @staticmethod
-    def _handle_alcohol_mass(alcohol_mass: AlcoholGrams) -> Results:
+    def handle_alcohol_mass(alcohol_mass: AlcoholGrams) -> Results:
         water_mass = calculate_from_alcohol_grams(alcohol_grams=alcohol_mass, density_diff=DENSITY_DIFF)
         water_ml = WaterConverter.convert_mass_to_volume(mass=water_mass)
         alcohol_ml = AlcoholConverter.convert_mass_to_volume(mass=alcohol_mass)
@@ -52,7 +51,7 @@ class Parser:
         return Results(alcohol_ml=alcohol_ml, alcohol_grams=alcohol_mass, water_ml=water_ml, water_mass=water_mass)
 
     @staticmethod
-    def _handle_alcohol_ml(alcohol_ml: AlcoholMililiters) -> Results:
+    def handle_alcohol_ml(alcohol_ml: AlcoholMililiters) -> Results:
         water_mass = calculate_from_alcohol_ml(alcohol_ml=alcohol_ml, density_diff=DENSITY_DIFF)
         water_ml = WaterConverter.convert_mass_to_volume(mass=water_mass)
         alcohol_grams = AlcoholConverter.convert_volume_to_mass(volume=alcohol_ml)
@@ -60,7 +59,7 @@ class Parser:
         return Results(alcohol_ml=alcohol_ml, alcohol_grams=alcohol_grams, water_ml=water_ml, water_mass=water_mass)
 
     @staticmethod
-    def _handle_water(water_value: WaterGrams | WaterMililiters) -> Results:
+    def handle_water(water_value: WaterGrams | WaterMililiters) -> Results:
         water_mass = water_value  # this can be done because water density is 1
 
         alcohol_grams = calculate_from_water_grams(water_grams=water_mass, density_diff=DENSITY_DIFF)
@@ -68,30 +67,47 @@ class Parser:
 
         return Results(alcohol_ml=alcohol_ml, alcohol_grams=alcohol_grams, water_ml=water_value, water_mass=water_mass)
 
+
+class Parser:
     def parse_args(self, args: argparse.Namespace) -> None:
         result: Results
         if args.total_volume:
-            result = self._handle_total_volume(total_volume=args.total_volume)
+            result = Handler.handle_total_volume(total_volume=args.total_volume)
 
         elif args.total_mass:
-            result = self._handle_total_grams(total_grams=args.total_mass)
+            result = Handler.handle_total_grams(total_grams=args.total_mass)
 
         elif args.alcohol_mass:
-            result = self._handle_alcohol_mass(alcohol_mass=args.alcohol_mass)
+            result = Handler.handle_alcohol_mass(alcohol_mass=args.alcohol_mass)
 
         elif args.alcohol_ml:
-            result = self._handle_alcohol_ml(alcohol_ml=args.alcohol_ml)
+            result = Handler.handle_alcohol_ml(alcohol_ml=args.alcohol_ml)
 
         elif args.water_mass:
-            result = self._handle_water(water_value=args.water_mass)
+            result = Handler.handle_water(water_value=args.water_mass)
 
         elif args.water_ml:
-            result = self._handle_water(water_value=args.water_ml)
+            result = Handler.handle_water(water_value=args.water_ml)
 
         else:
             raise ValueError("No arguments were provided")
 
-        print_message(result=result)
+        self.print_message(result=result)
+
+    def print_message(self, result: Results) -> None:
+        """Print the message with the amount of alcohol and water needed"""
+
+        alcohol_g: AlcoholGrams = result.alcohol_grams
+        alcohol_ml: AlcoholMililiters = result.alcohol_ml
+        water_g: WaterGrams = result.water_mass
+        water_ml: WaterMililiters = result.water_ml
+
+        total_grams = alcohol_g + water_g
+        total_ml = alcohol_ml + water_ml
+
+        print(f"🍺 Alcohol 96% needed: {round(alcohol_g, 2)} g, {round(alcohol_ml, 2)} ml")
+        print(f"💧 Water needed: {round(water_g, 2)} g, {round(water_ml, 2)} ml")
+        print(f"Total is going to be: {round(total_grams, 2)} g, {round(total_ml, 2)} ml")
 
 
 def main() -> None:
