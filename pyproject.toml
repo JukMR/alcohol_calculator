@@ -3,12 +3,9 @@ name = "alcohol_calculator"
 version = "0.1.1"
 description = ""
 authors = [{ name = "Julian Merida", email = "julianmr97@gmail.com" }]
-requires-python = "~=3.12"
+requires-python = ">=3.12, <4"
 readme = "README.md"
-dependencies = [
-    "pydantic>=2.9.2,<3",
-    "flask>=3.1.0,<4",
-]
+dependencies = ["pydantic>=2.9.2,<3", "flask>=3.1.0,<4"]
 
 [dependency-groups]
 dev = ["pytest>=8.3.3,<9"]
