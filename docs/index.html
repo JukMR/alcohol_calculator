@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alcohol Calculator - Dilution from 96% to 70%</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Alcohol Calculator</h1>
+            <p class="subtitle">Calculate the amount of alcohol and water needed to dilute 96% alcohol to 70% alcohol
+            </p>
+        </header>
+
+        <main>
+            <div class="calculator-section">
+                <h2>Calculation Mode</h2>
+                <div class="mode-selector">
+                    <label class="radio-option">
+                        <input type="radio" name="calculationMode" value="totalVolume" checked>
+                        <span class="radio-custom"></span>
+                        Total Volume (ml) of 70% alcohol desired
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="calculationMode" value="totalMass">
+                        <span class="radio-custom"></span>
+                        Total Mass (g) of 70% alcohol desired
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="calculationMode" value="alcoholMass">
+                        <span class="radio-custom"></span>
+                        Available 96% alcohol mass (g)
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="calculationMode" value="alcoholVolume">
+                        <span class="radio-custom"></span>
+                        Available 96% alcohol volume (ml)
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="calculationMode" value="waterMass">
+                        <span class="radio-custom"></span>
+                        Available water mass (g)
+                    </label>
+                </div>
+            </div>
+
+            <div class="input-section">
+                <h2>Input Value</h2>
+                <div class="input-group">
+                    <label for="inputValue" id="inputLabel">Enter total volume (ml):</label>
+                    <input type="number" id="inputValue" placeholder="500" min="0" step="0.01">
+                    <button onclick="calculate()" class="calculate-btn">Calculate</button>
+                </div>
+            </div>
+
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <h2>Results</h2>
+                <div class="results-grid">
+                    <div class="result-card">
+                        <h3>96% Alcohol Needed</h3>
+                        <div class="result-values">
+                            <p><span class="label">Volume:</span> <span id="alcoholMl">-</span> ml</p>
+                            <p><span class="label">Mass:</span> <span id="alcoholGrams">-</span> g</p>
+                        </div>
+                    </div>
+                    <div class="result-card">
+                        <h3>Water Needed</h3>
+                        <div class="result-values">
+                            <p><span class="label">Volume:</span> <span id="waterMl">-</span> ml</p>
+                            <p><span class="label">Mass:</span> <span id="waterMass">-</span> g</p>
+                        </div>
+                    </div>
+                    <div class="result-card total">
+                        <h3>Total Result</h3>
+                        <div class="result-values">
+                            <p><span class="label">70% Alcohol:</span> <span id="totalResult">-</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h2>How it works</h2>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3>Starting Material</h3>
+                        <p>96% alcohol (ethanol) with density of 0.8 g/ml</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>Target Concentration</h3>
+                        <p>70% alcohol solution for disinfection</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>Mixing Process</h3>
+                        <p>Add calculated amount of water to dilute the alcohol</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Based on the <a href="https://github.com/JukMR/alcohol_calculator" target="_blank">Python Alcohol
+                    Calculator</a> project</p>
+        </footer>
+    </div>
+
+    <script src="js/alcohol-calculator.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

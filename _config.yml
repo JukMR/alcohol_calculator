@@ -1,0 +1,31 @@
+# GitHub Pages configuration for Alcohol Calculator
+title: "Alcohol Calculator"
+description: "Calculate the amount of alcohol and water needed to dilute 96% alcohol to 70% alcohol"
+url: "https://jukmr.github.io"
+baseurl: "/alcohol_calculator"
+
+# Build settings
+markdown: kramdown
+highlighter: rouge
+
+# Exclude files from the build
+exclude:
+  - alcohol_calculator/
+  - tests/
+  - poetry.lock
+  - pyproject.toml
+  - uv.lock
+  - "*.py"
+  - "__pycache__"
+
+# Include files that would normally be excluded
+include:
+  - docs/
+
+# GitHub Pages specific settings
+plugins:
+  - jekyll-sitemap
+  - jekyll-feed
+
+# Set the source directory to docs
+source: docs
