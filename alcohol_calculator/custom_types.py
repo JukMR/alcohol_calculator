@@ -1,18 +1,20 @@
-from typing import TypeAlias
+"""Domain specific type aliases and result models."""
 
 from pydantic import BaseModel
 
-Grams: TypeAlias = float
-Mililiters: TypeAlias = float
+type Grams = float
+type Mililiters = float
 
-AlcoholMililiters: TypeAlias = Mililiters
-AlcoholGrams: TypeAlias = Grams
+type AlcoholMililiters = Mililiters
+type AlcoholGrams = Grams
 
-WaterMililiters: TypeAlias = Mililiters
-WaterGrams: TypeAlias = Grams
+type WaterMililiters = Mililiters
+type WaterGrams = Grams
 
 
 class Results(BaseModel):
+    """Amounts of alcohol and water needed for a dilution."""
+
     alcohol_ml: AlcoholMililiters
     alcohol_grams: AlcoholGrams
     water_mass: WaterGrams

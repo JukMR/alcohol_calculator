@@ -1,5 +1,5 @@
 from typing import Final
 
-alcohol_percentage_target: Final[int] = 70
-alcohol_percentage_initial: Final[int] = 96
-DENSITY_DIFF: Final[float] = alcohol_percentage_target / alcohol_percentage_initial
+ALCOHOL_PERCENTAGE_TARGET: Final[int] = 70
+ALCOHOL_PERCENTAGE_INITIAL: Final[int] = 96
+DENSITY_DIFF: Final[float] = ALCOHOL_PERCENTAGE_TARGET / ALCOHOL_PERCENTAGE_INITIAL

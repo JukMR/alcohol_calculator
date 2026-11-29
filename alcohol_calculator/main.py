@@ -1,4 +1,4 @@
-"""This script looks on how much grams of alcohol or water are needed to take a concentration of 96% alcohol and make it 70% alcohol."""  # pylint: disable=line-too-long
+"""Calculate how much 96% alcohol and water are needed to obtain 70% alcohol."""
 
 import argparse
 from typing import Final
@@ -23,10 +23,16 @@ from alcohol_calculator.custom_types import (
     WaterMililiters,
 )
 
+# Percentage of water (by mass) in the final 70% alcohol mixture.
+WATER_MASS_FRACTION: Final[float] = 0.3170731707317073
+
 
 class Handler:
+    """Build a `Results` object from each supported kind of input."""
+
     @staticmethod
     def handle_total_volume(total_volume: Mililiters) -> Results:
+        """Calculate the amounts needed to obtain `total_volume` ml of 70% alcohol."""
         alcohol_ml, water_ml = calculate_total_volume(final_70_alcohol_in_ml=total_volume)
         alcohol_grams, water_mass = calculate_total_volume_in_grams(final_70_alcohol_in_ml=total_volume)
 
@@ -34,8 +40,8 @@ class Handler:
 
     @staticmethod
     def handle_total_grams(total_grams: Grams) -> Results:
-        magic_constant: Final[float] = 0.3170731707317073  # this is the percentage of water in 70% alcohol
-        water_grams = total_grams * magic_constant
+        """Calculate the amounts needed to obtain `total_grams` g of 70% alcohol."""
+        water_grams = total_grams * WATER_MASS_FRACTION
         alcohol_grams = total_grams - water_grams
         water_ml = water_grams
         alcohol_ml = AlcoholConverter.convert_mass_to_volume(mass=alcohol_grams)
@@ -44,6 +50,7 @@ class Handler:
 
     @staticmethod
     def handle_alcohol_mass(alcohol_mass: AlcoholGrams) -> Results:
+        """Calculate the amounts needed for the given mass of 96% alcohol."""
         water_mass = calculate_from_alcohol_grams(alcohol_grams=alcohol_mass, density_diff=DENSITY_DIFF)
         water_ml = WaterConverter.convert_mass_to_volume(mass=water_mass)
         alcohol_ml = AlcoholConverter.convert_mass_to_volume(mass=alcohol_mass)
@@ -52,6 +59,7 @@ class Handler:
 
     @staticmethod
     def handle_alcohol_ml(alcohol_ml: AlcoholMililiters) -> Results:
+        """Calculate the amounts needed for the given volume of 96% alcohol."""
         water_mass = calculate_from_alcohol_ml(alcohol_ml=alcohol_ml, density_diff=DENSITY_DIFF)
         water_ml = WaterConverter.convert_mass_to_volume(mass=water_mass)
         alcohol_grams = AlcoholConverter.convert_volume_to_mass(volume=alcohol_ml)
@@ -60,6 +68,7 @@ class Handler:
 
     @staticmethod
     def handle_water(water_value: WaterGrams | WaterMililiters) -> Results:
+        """Calculate the amounts needed for the given mass or volume of water."""
         water_mass = water_value  # this can be done because water density is 1
 
         alcohol_grams = calculate_from_water_grams(water_grams=water_mass, density_diff=DENSITY_DIFF)
@@ -69,24 +78,31 @@ class Handler:
 
 
 class Parser:
+    """Dispatch parsed command line arguments to the matching handler."""
+
     def parse_args(self, args: argparse.Namespace) -> None:
+        """Handle the provided arguments and print the result.
+
+        Raises:
+            ValueError: if no calculation argument was provided.
+        """
         result: Results
-        if args.total_volume:
+        if args.total_volume is not None:
             result = Handler.handle_total_volume(total_volume=args.total_volume)
 
-        elif args.total_mass:
+        elif args.total_mass is not None:
             result = Handler.handle_total_grams(total_grams=args.total_mass)
 
-        elif args.alcohol_mass:
+        elif args.alcohol_mass is not None:
             result = Handler.handle_alcohol_mass(alcohol_mass=args.alcohol_mass)
 
-        elif args.alcohol_ml:
+        elif args.alcohol_ml is not None:
             result = Handler.handle_alcohol_ml(alcohol_ml=args.alcohol_ml)
 
-        elif args.water_mass:
+        elif args.water_mass is not None:
             result = Handler.handle_water(water_value=args.water_mass)
 
-        elif args.water_ml:
+        elif args.water_ml is not None:
             result = Handler.handle_water(water_value=args.water_ml)
 
         else:
@@ -95,8 +111,7 @@ class Parser:
         self.print_message(result=result)
 
     def print_message(self, result: Results) -> None:
-        """Print the message with the amount of alcohol and water needed"""
-
+        """Print the message with the amount of alcohol and water needed."""
         alcohol_g: AlcoholGrams = result.alcohol_grams
         alcohol_ml: AlcoholMililiters = result.alcohol_ml
         water_g: WaterGrams = result.water_mass
@@ -111,8 +126,7 @@ class Parser:
 
 
 def main() -> None:
-    """Main function to run the script"""
-
+    """Run the calculator from the command line."""
     args: argparse.Namespace = parse_args()
 
     Parser().parse_args(args=args)

@@ -24,10 +24,10 @@ The web version provides an easy-to-use interface with the same functionality as
 
 ### Installation
 
-To install the dependencies, use [Poetry](https://python-poetry.org/):
+This project uses [uv](https://docs.astral.sh/uv/) to manage dependencies:
 
 ```sh
-poetry install
+uv sync
 ```
 
 ### Usage
@@ -35,16 +35,56 @@ poetry install
 You can run the main script to calculate the needed amounts:
 
 ```sh
-poetry run python alcohol_calculator/main.py --total_volume 500
+uv run python alcohol_calculator/main.py --total_volume 500
 ```
+
+Available options (exactly one is required):
+
+| Option            | Meaning                                  |
+| ----------------- | ---------------------------------------- |
+| `--total_volume`  | Desired total volume of 70% alcohol (ml) |
+| `--total_mass`    | Desired total mass of 70% alcohol (g)    |
+| `--alcohol_mass`  | Available 96% alcohol (g)                |
+| `--alcohol_ml`    | Available 96% alcohol (ml)               |
+| `--water_mass`    | Available water (g)                      |
+| `--water_ml`      | Available water (ml)                     |
 
 ### Testing
 
-To run the tests, use:
+To run the Python test suite (with coverage):
 
 ```sh
-poetry run pytest
+uv run pytest --cov=alcohol_calculator
 ```
+
+The browser calculator in `docs/` can be tested with Node's built-in test runner
+(requires Node.js 22 or newer):
+
+```sh
+node --test tests/js
+```
+
+### Code quality
+
+All static analysis tools are configured in `pyproject.toml` and can be run through
+the `Makefile`:
+
+```sh
+make check          # everything below
+make test           # pytest
+make coverage       # pytest + coverage (fails under 90%)
+make test-js        # browser calculator tests
+make lint           # ruff check + pylint
+make format-check   # ruff format --check (use `make format` to apply)
+make typecheck      # mypy (strict mode)
+make security       # bandit
+make complexity     # radon cyclomatic complexity and maintainability index
+```
+
+The same checks run in CI (`.github/workflows/ci.yml`). Additionally,
+`tests/test_quality_tools.py` executes every tool as a subprocess during
+`pytest`, so the test suite fails if Ruff, mypy, Pylint, Bandit, or Radon
+exceeds the configured thresholds.
 
 ## 🚀 Deployment
 
@@ -78,6 +118,7 @@ To run the web version locally:
 alcohol_calculator/
 ├── alcohol_calculator/     # Python source code
 ├── tests/                  # Python tests
+│   └── js/                # Browser calculator tests
 ├── docs/                   # Web version files
 │   ├── index.html         # Main web page
 │   ├── css/
@@ -86,8 +127,9 @@ alcohol_calculator/
 │   │   ├── alcohol-calculator.js  # Core calculation logic
 │   │   └── main.js        # UI interactions
 │   └── 404.html          # Error page
-├── .github/workflows/     # GitHub Actions
-├── pyproject.toml         # Python dependencies
+├── .github/workflows/     # GitHub Actions (CI + Pages deployment)
+├── pyproject.toml         # Dependencies and tool configuration
+├── Makefile               # Test and quality commands
 └── README.md             # This file
 ```
 

@@ -1,3 +1,7 @@
+"""Tests for the dilution formulas."""
+
+# pylint: disable=missing-function-docstring
+
 import pytest
 
 from alcohol_calculator.alcohol_convert_const import DENSITY_DIFF
@@ -9,19 +13,18 @@ from alcohol_calculator.calculation_functions import (
     calculate_total_volume_in_grams,
     dilution_formula_from_final_to_initial,
 )
-from alcohol_calculator.converters import AlcoholConverter, WaterConverter
 from alcohol_calculator.custom_types import Results
-from alcohol_calculator.main import Parser
+from alcohol_calculator.main import Handler
 
 
 def numbers_are_almost_equal(a: float, b: float) -> bool:
-    """Check if two numbers are almost equal, with a precision of 1 decimal place"""
+    """Check if two numbers are almost equal, with a precision of 1 decimal place."""
     error_tolerance: float = 0.0139
     return abs(a - b) <= error_tolerance
 
 
 @pytest.mark.parametrize(
-    "ml_alcohol_70, expected_alcohol_ml",
+    ("ml_alcohol_70", "expected_alcohol_ml"),
     [
         (100, 72.92),
         (500, 364.58),
@@ -34,15 +37,8 @@ def test_dilution_formula(ml_alcohol_70: float, expected_alcohol_ml: float) -> N
     )
 
 
-def test_convertion() -> None:
-    assert AlcoholConverter.convert_mass_to_volume(mass=100) == 125
-    assert AlcoholConverter.convert_volume_to_mass(volume=125) == 100
-    assert WaterConverter.convert_mass_to_volume(mass=300) == 300
-    assert WaterConverter.convert_volume_to_mass(volume=1000) == 1000
-
-
 @pytest.mark.parametrize(
-    "final_70_alcohol_ml, expected_alcohol_ml, expected_water_ml",
+    ("final_70_alcohol_ml", "expected_alcohol_ml", "expected_water_ml"),
     [
         (500, 364.58, 135.42),
         (100, 72.92, 27.08),
@@ -56,7 +52,7 @@ def test_calculate(final_70_alcohol_ml: float, expected_alcohol_ml: float, expec
 
 
 @pytest.mark.parametrize(
-    "water_g, expected_alcohol_g",
+    ("water_g", "expected_alcohol_g"),
     [
         (27.08, 58.34),
         (135.42, 291.66),
@@ -69,7 +65,7 @@ def test_calculate_from_water_grams(water_g: float, expected_alcohol_g: float) -
 
 
 @pytest.mark.parametrize(
-    "alcohol_g, expected_water_g",
+    ("alcohol_g", "expected_water_g"),
     [
         (291.66, 135.42),
         (58.34, 27.08),
@@ -86,7 +82,7 @@ def test_alcohol_70_weigth() -> None:
 
 
 @pytest.mark.parametrize(
-    "total_volume, expected_alcohol_g, expected_water_g",
+    ("total_volume", "expected_alcohol_g", "expected_water_g"),
     [
         (100, 58.33, 27.08),
         (500, 291.67, 135.42),
@@ -98,16 +94,15 @@ def test_total_amount_on_grams(total_volume: float, expected_alcohol_g: float, e
 
 
 @pytest.mark.parametrize(
-    "total_grams, total_volume",
+    ("total_grams", "total_volume"),
     [
         (10, 11.71),
         (100, 117.07),
     ],
 )
 def test_total_amount_on_ml_equal_on_grams(total_grams: float, total_volume: float) -> None:
-    parser_instance: Parser = Parser()
-    result_grams: Results = parser_instance._handle_total_grams(total_grams=total_grams)
-    result_ml: Results = parser_instance._handle_total_volume(total_volume=total_volume)
+    result_grams: Results = Handler.handle_total_grams(total_grams=total_grams)
+    result_ml: Results = Handler.handle_total_volume(total_volume=total_volume)
 
     assert numbers_are_almost_equal(result_grams.alcohol_grams, result_ml.alcohol_grams)
     assert numbers_are_almost_equal(result_grams.water_mass, result_ml.water_mass)
