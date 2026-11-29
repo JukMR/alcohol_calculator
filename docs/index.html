@@ -4,108 +4,304 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alcohol Calculator - Dilution from 96% to 70%</title>
+    <meta name="description"
+        content="Calculate how much 96% alcohol and water you need to make 70% alcohol for disinfection.">
+    <meta name="theme-color" content="#eef2f6" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#070d14" media="(prefers-color-scheme: dark)">
+    <title>Alcohol Calculator · Dilute 96% to 70%</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
 
 <body>
-    <div class="container">
-        <header>
+    <a class="skip-link" href="#calculator">Skip to calculator</a>
+
+    <div class="page">
+        <header class="hero">
+            <p class="brand">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 3h6M10 3v5.2L5.4 17a2.5 2.5 0 0 0 2.2 3.5h8.8a2.5 2.5 0 0 0 2.2-3.5L14 8.2V3" />
+                        <path d="M7.5 14h9" />
+                    </svg>
+                </span>
+                Dilution Lab
+            </p>
             <h1>Alcohol Calculator</h1>
-            <p class="subtitle">Calculate the amount of alcohol and water needed to dilute 96% alcohol to 70% alcohol
+            <p class="subtitle">Work out exactly how much 96% alcohol and water you need to make a 70% solution.</p>
+            <p class="hero-flow" aria-label="Dilute 96 percent alcohol to 70 percent">
+                <span class="chip"><strong>96%</strong> starting alcohol</span>
+                <span class="chip-arrow" aria-hidden="true">→</span>
+                <span class="chip"><strong>70%</strong> target solution</span>
             </p>
         </header>
 
-        <main>
-            <div class="calculator-section">
-                <h2>Calculation Mode</h2>
-                <div class="mode-selector">
-                    <label class="radio-option">
+        <main class="calculator" id="calculator">
+            <section class="panel" aria-labelledby="mode-title">
+                <div class="panel-heading">
+                    <span class="step" aria-hidden="true">1</span>
+                    <div>
+                        <h2 id="mode-title">What are you calculating?</h2>
+                        <p>Pick the value you already know or want to produce.</p>
+                    </div>
+                </div>
+
+                <fieldset class="mode-grid">
+                    <legend class="sr-only">Calculation mode</legend>
+
+                    <label class="mode-option">
                         <input type="radio" name="calculationMode" value="totalVolume" checked>
-                        <span class="radio-custom"></span>
-                        Total Volume (ml) of 70% alcohol desired
+                        <span class="mode-content">
+                            <span class="mode-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M6 3h12l-1.4 15.1a2 2 0 0 1-2 1.9H9.4a2 2 0 0 1-2-1.9L6 3Z" />
+                                    <path d="M6.7 12h10.6" />
+                                </svg>
+                            </span>
+                            <span class="mode-text">
+                                <strong>Total volume</strong>
+                                <small>Desired 70% solution · ml</small>
+                            </span>
+                            <span class="mode-check" aria-hidden="true"></span>
+                        </span>
                     </label>
-                    <label class="radio-option">
+
+                    <label class="mode-option">
                         <input type="radio" name="calculationMode" value="totalMass">
-                        <span class="radio-custom"></span>
-                        Total Mass (g) of 70% alcohol desired
+                        <span class="mode-content">
+                            <span class="mode-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 4v17M5 8h14" />
+                                    <path d="m7 8-3 6h6L7 8Zm10 0-3 6h6l-3-6Z" />
+                                    <path d="M8 21h8" />
+                                </svg>
+                            </span>
+                            <span class="mode-text">
+                                <strong>Total mass</strong>
+                                <small>Desired 70% solution · g</small>
+                            </span>
+                            <span class="mode-check" aria-hidden="true"></span>
+                        </span>
                     </label>
-                    <label class="radio-option">
+
+                    <label class="mode-option">
                         <input type="radio" name="calculationMode" value="alcoholMass">
-                        <span class="radio-custom"></span>
-                        Available 96% alcohol mass (g)
+                        <span class="mode-content">
+                            <span class="mode-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 3s6.5 7 6.5 11a6.5 6.5 0 0 1-13 0C5.5 10 12 3 12 3Z" />
+                                    <path d="M9 14.5a3 3 0 0 0 3 3" />
+                                </svg>
+                            </span>
+                            <span class="mode-text">
+                                <strong>Alcohol mass</strong>
+                                <small>Available 96% alcohol · g</small>
+                            </span>
+                            <span class="mode-check" aria-hidden="true"></span>
+                        </span>
                     </label>
-                    <label class="radio-option">
+
+                    <label class="mode-option">
                         <input type="radio" name="calculationMode" value="alcoholVolume">
-                        <span class="radio-custom"></span>
-                        Available 96% alcohol volume (ml)
+                        <span class="mode-content">
+                            <span class="mode-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M10 2h4v3.2l2 3.1V19a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V8.3l2-3.1V2Z" />
+                                    <path d="M8 12h8" />
+                                </svg>
+                            </span>
+                            <span class="mode-text">
+                                <strong>Alcohol volume</strong>
+                                <small>Available 96% alcohol · ml</small>
+                            </span>
+                            <span class="mode-check" aria-hidden="true"></span>
+                        </span>
                     </label>
-                    <label class="radio-option">
+
+                    <label class="mode-option">
                         <input type="radio" name="calculationMode" value="waterMass">
-                        <span class="radio-custom"></span>
-                        Available water mass (g)
+                        <span class="mode-content">
+                            <span class="mode-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M3 7.5c2.2 0 2.2-1.5 4.4-1.5s2.2 1.5 4.4 1.5S14 6 16.2 6s2.2 1.5 4.4 1.5" />
+                                    <path d="M3 13c2.2 0 2.2-1.5 4.4-1.5s2.2 1.5 4.4 1.5S14 11.5 16.2 11.5s2.2 1.5 4.4 1.5" />
+                                    <path d="M3 18.5c2.2 0 2.2-1.5 4.4-1.5s2.2 1.5 4.4 1.5 2.2-1.5 4.4-1.5 2.2 1.5 4.4 1.5" />
+                                </svg>
+                            </span>
+                            <span class="mode-text">
+                                <strong>Water</strong>
+                                <small>Available water · g</small>
+                            </span>
+                            <span class="mode-check" aria-hidden="true"></span>
+                        </span>
                     </label>
-                </div>
-            </div>
+                </fieldset>
+            </section>
 
-            <div class="input-section">
-                <h2>Input Value</h2>
-                <div class="input-group">
-                    <label for="inputValue" id="inputLabel">Enter total volume (ml):</label>
-                    <input type="number" id="inputValue" placeholder="500" min="0" step="0.01">
-                    <button onclick="calculate()" class="calculate-btn">Calculate</button>
+            <section class="panel input-panel" aria-labelledby="input-title">
+                <div class="panel-heading">
+                    <span class="step" aria-hidden="true">2</span>
+                    <div>
+                        <h2 id="input-title">Your amount</h2>
+                        <p>Enter a positive number, then calculate.</p>
+                    </div>
                 </div>
-            </div>
 
-            <div class="results-section" id="resultsSection" style="display: none;">
-                <h2>Results</h2>
+                <form class="calc-form" id="calculatorForm" novalidate>
+                    <label class="field-label" for="inputValue" id="inputLabel">Total volume of 70% alcohol</label>
+                    <div class="input-row">
+                        <div class="input-shell">
+                            <input type="number" id="inputValue" placeholder="500" min="0" step="any"
+                                inputmode="decimal" aria-describedby="inputError">
+                            <span class="input-unit" id="inputUnit">ml</span>
+                        </div>
+                        <button type="submit" class="calculate-btn" id="calculateBtn">
+                            Calculate
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14M13 6l6 6-6 6" />
+                            </svg>
+                        </button>
+                    </div>
+                    <p class="input-error" id="inputError" role="alert" hidden></p>
+                    <button type="button" class="reset-btn" id="resetBtn">Clear and start over</button>
+                </form>
+            </section>
+
+            <section class="panel results-section" id="resultsSection" aria-labelledby="results-title"
+                aria-live="polite" hidden>
+                <div class="panel-heading">
+                    <span class="step" aria-hidden="true">3</span>
+                    <div>
+                        <h2 id="results-title">Your mix</h2>
+                        <p>Combine these amounts to reach 70%.</p>
+                    </div>
+                </div>
+
                 <div class="results-grid">
-                    <div class="result-card">
-                        <h3>96% Alcohol Needed</h3>
-                        <div class="result-values">
-                            <p><span class="label">Volume:</span> <span id="alcoholMl">-</span> ml</p>
-                            <p><span class="label">Mass:</span> <span id="alcoholGrams">-</span> g</p>
-                        </div>
-                    </div>
-                    <div class="result-card">
-                        <h3>Water Needed</h3>
-                        <div class="result-values">
-                            <p><span class="label">Volume:</span> <span id="waterMl">-</span> ml</p>
-                            <p><span class="label">Mass:</span> <span id="waterMass">-</span> g</p>
-                        </div>
-                    </div>
-                    <div class="result-card total">
-                        <h3>Total Result</h3>
-                        <div class="result-values">
-                            <p><span class="label">70% Alcohol:</span> <span id="totalResult">-</span></p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+                    <article class="result-card alcohol">
+                        <p class="result-head">
+                            <span class="result-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 3s6.5 7 6.5 11a6.5 6.5 0 0 1-13 0C5.5 10 12 3 12 3Z" />
+                                </svg>
+                            </span>
+                            96% alcohol
+                        </p>
+                        <p class="result-main"><span id="alcoholMl">0.00</span><span class="unit">ml</span></p>
+                        <p class="result-sub"><span id="alcoholGrams">0.00</span> g by mass</p>
+                    </article>
 
-            <div class="info-section">
-                <h2>How it works</h2>
-                <div class="info-grid">
-                    <div class="info-card">
-                        <h3>Starting Material</h3>
-                        <p>96% alcohol (ethanol) with density of 0.8 g/ml</p>
+                    <article class="result-card water">
+                        <p class="result-head">
+                            <span class="result-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M3 8c2.2 0 2.2-1.5 4.4-1.5S9.6 8 11.8 8s2.2-1.5 4.4-1.5S18.4 8 20.6 8" />
+                                    <path d="M3 14c2.2 0 2.2-1.5 4.4-1.5s2.2 1.5 4.4 1.5 2.2-1.5 4.4-1.5 2.2 1.5 4.4 1.5" />
+                                    <path d="M3 20c2.2 0 2.2-1.5 4.4-1.5S9.6 20 11.8 20s2.2-1.5 4.4-1.5S18.4 20 20.6 20" />
+                                </svg>
+                            </span>
+                            Water
+                        </p>
+                        <p class="result-main"><span id="waterMl">0.00</span><span class="unit">ml</span></p>
+                        <p class="result-sub"><span id="waterMass">0.00</span> g by mass</p>
+                    </article>
+
+                    <article class="result-card total">
+                        <p class="result-head">
+                            <span class="result-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 4h16l-6 8v7l-4 2v-9L4 4Z" />
+                                </svg>
+                            </span>
+                            Final mixture
+                        </p>
+                        <p class="result-main"><span id="totalResult">0.00</span><span class="unit">ml</span></p>
+                        <p class="result-sub"><span id="totalMassResult">0.00</span> g total mass</p>
+                    </article>
+                </div>
+
+                <div class="mix">
+                    <div class="mix-bar" aria-hidden="true">
+                        <span class="mix-alcohol" id="mixAlcoholBar"></span>
+                        <span class="mix-water" id="mixWaterBar"></span>
                     </div>
-                    <div class="info-card">
-                        <h3>Target Concentration</h3>
-                        <p>70% alcohol solution for disinfection</p>
-                    </div>
-                    <div class="info-card">
-                        <h3>Mixing Process</h3>
-                        <p>Add calculated amount of water to dilute the alcohol</p>
+                    <p class="mix-legend">
+                        <span><i class="dot alcohol" aria-hidden="true"></i>96% alcohol
+                            <strong id="mixAlcoholPct">73%</strong></span>
+                        <span><i class="dot water" aria-hidden="true"></i>Water
+                            <strong id="mixWaterPct">27%</strong></span>
+                    </p>
+                </div>
+            </section>
+
+            <section class="panel info-panel" aria-labelledby="info-title">
+                <div class="panel-heading">
+                    <div>
+                        <h2 id="info-title">How the maths works</h2>
+                        <p>The calculator accounts for the different densities of alcohol and water.</p>
                     </div>
                 </div>
-            </div>
+
+                <div class="info-grid">
+                    <article class="info-card">
+                        <h3>
+                            <span class="info-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 4v17M5 8h14" />
+                                    <path d="m7 8-3 6h6L7 8Zm10 0-3 6h6l-3-6Z" />
+                                </svg>
+                            </span>
+                            Density-aware
+                        </h3>
+                        <p>Ethanol weighs 0.8 g/ml; water weighs 1.0 g/ml. Both are handled in every result.</p>
+                    </article>
+                    <article class="info-card">
+                        <h3>
+                            <span class="info-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="8" />
+                                    <circle cx="12" cy="12" r="3.2" />
+                                </svg>
+                            </span>
+                            70% target
+                        </h3>
+                        <p>70% ethanol is the concentration recommended for effective surface disinfection.</p>
+                    </article>
+                    <article class="info-card">
+                        <h3>
+                            <span class="info-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 3s6.5 7 6.5 11a6.5 6.5 0 0 1-13 0C5.5 10 12 3 12 3Z" />
+                                </svg>
+                            </span>
+                            Simple mix
+                        </h3>
+                        <p>Add the calculated water to the 96% alcohol and stir gently before use.</p>
+                    </article>
+                </div>
+            </section>
         </main>
 
-        <footer>
-            <p>Based on the <a href="https://github.com/JukMR/alcohol_calculator" target="_blank">Python Alcohol
-                    Calculator</a> project</p>
+        <footer class="footer">
+            <p>Based on the <a href="https://github.com/JukMR/alcohol_calculator" target="_blank"
+                    rel="noopener noreferrer">open-source Python Alcohol Calculator</a>.</p>
+            <p class="footer-note">For external use. Keep ethanol away from heat, sparks and flames.</p>
         </footer>
     </div>
 

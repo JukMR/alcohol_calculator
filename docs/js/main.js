@@ -1,11 +1,15 @@
 /**
- * Main JavaScript file for the Alcohol Calculator web interface
+ * Main JavaScript for the Alcohol Calculator web interface.
  */
 
-// DOM Elements
+// DOM elements
+const calculatorForm = document.getElementById('calculatorForm');
 const inputValue = document.getElementById('inputValue');
 const inputLabel = document.getElementById('inputLabel');
+const inputUnit = document.getElementById('inputUnit');
+const inputError = document.getElementById('inputError');
 const resultsSection = document.getElementById('resultsSection');
+const resetBtn = document.getElementById('resetBtn');
 const modeRadios = document.querySelectorAll('input[name="calculationMode"]');
 
 // Result display elements
@@ -14,59 +18,100 @@ const alcoholGramsDisplay = document.getElementById('alcoholGrams');
 const waterMlDisplay = document.getElementById('waterMl');
 const waterMassDisplay = document.getElementById('waterMass');
 const totalResultDisplay = document.getElementById('totalResult');
+const totalMassResultDisplay = document.getElementById('totalMassResult');
+const mixAlcoholBar = document.getElementById('mixAlcoholBar');
+const mixWaterBar = document.getElementById('mixWaterBar');
+const mixAlcoholPct = document.getElementById('mixAlcoholPct');
+const mixWaterPct = document.getElementById('mixWaterPct');
 
-// Labels for different calculation modes
-const modeLabels = {
-    totalVolume: 'Enter total volume (ml):',
-    totalMass: 'Enter total mass (g):',
-    alcoholMass: 'Enter available 96% alcohol mass (g):',
-    alcoholVolume: 'Enter available 96% alcohol volume (ml):',
-    waterMass: 'Enter available water mass (g):'
-};
-
-// Initialize event listeners
-document.addEventListener('DOMContentLoaded', function() {
-    // Mode selection change
-    modeRadios.forEach(radio => {
-        radio.addEventListener('change', updateInputLabel);
-    });
-
-    // Enter key support
-    inputValue.addEventListener('keypress', function(e) {
-        if (e.key === 'Enter') {
-            calculate();
-        }
-    });
-
-    // Initialize with default mode
-    updateInputLabel();
+const numberFormatter = new Intl.NumberFormat(undefined, {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
 });
 
-function updateInputLabel() {
-    const selectedMode = document.querySelector('input[name="calculationMode"]:checked').value;
-    inputLabel.textContent = modeLabels[selectedMode];
-    inputValue.placeholder = selectedMode === 'totalVolume' ? '500' : '100';
+// Labels and units for each calculation mode
+const modeConfig = {
+    totalVolume: {
+        label: 'Total volume of 70% alcohol',
+        unit: 'ml',
+        placeholder: '500'
+    },
+    totalMass: {
+        label: 'Total mass of 70% alcohol',
+        unit: 'g',
+        placeholder: '100'
+    },
+    alcoholMass: {
+        label: 'Available 96% alcohol mass',
+        unit: 'g',
+        placeholder: '100'
+    },
+    alcoholVolume: {
+        label: 'Available 96% alcohol volume',
+        unit: 'ml',
+        placeholder: '125'
+    },
+    waterMass: {
+        label: 'Available water mass',
+        unit: 'g',
+        placeholder: '30'
+    }
+};
 
-    // Clear previous results
-    resultsSection.style.display = 'none';
-    inputValue.focus();
+document.addEventListener('DOMContentLoaded', function () {
+    modeRadios.forEach(radio => {
+        radio.addEventListener('change', () => updateInputLabel());
+    });
+
+    calculatorForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        calculate();
+    });
+
+    inputValue.addEventListener('input', function () {
+        clearError();
+        hideResults();
+    });
+    resetBtn.addEventListener('click', clearResults);
+
+    updateInputLabel({ focus: false });
+});
+
+function getSelectedMode() {
+    return document.querySelector('input[name="calculationMode"]:checked').value;
+}
+
+function updateInputLabel({ focus = true } = {}) {
+    const selectedMode = getSelectedMode();
+    const config = modeConfig[selectedMode];
+
+    inputLabel.textContent = config.label;
+    inputUnit.textContent = config.unit;
+    inputValue.placeholder = config.placeholder;
+
+    // Results belong to the previous mode, so hide them.
+    hideResults();
+
+    if (focus) {
+        inputValue.focus();
+    }
 }
 
 function calculate() {
-    const value = parseFloat(inputValue.value);
-    const selectedMode = document.querySelector('input[name="calculationMode"]:checked').value;
+    const rawValue = inputValue.value.trim();
+    const value = Number(rawValue);
+    const selectedMode = getSelectedMode();
 
-    // Validation
-    if (isNaN(value) || value <= 0) {
-        alert('Please enter a valid positive number');
-        inputValue.focus();
+    if (rawValue === '' || !Number.isFinite(value) || value <= 0) {
+        showError('Enter a positive number to calculate.');
         return;
     }
+
+    clearError();
 
     try {
         let results;
 
-        // Calculate based on selected mode
         switch (selectedMode) {
             case 'totalVolume':
                 results = window.AlcoholCalculator.Handler.handleTotalVolume(value);
@@ -87,53 +132,75 @@ function calculate() {
                 throw new Error('Invalid calculation mode');
         }
 
-        // Display results
-        displayResults(results, selectedMode, value);
-
+        displayResults(results);
     } catch (error) {
-        alert('Calculation error: ' + error.message);
+        showError('Calculation failed: ' + error.message);
         console.error('Calculation error:', error);
     }
 }
 
-function displayResults(results, mode, inputValue) {
-    // Format numbers to 2 decimal places
-    const formatNumber = (num) => Number(num).toFixed(2);
+function displayResults(results) {
+    const formatNumber = value => numberFormatter.format(value);
 
-    // Update result displays
     alcoholMlDisplay.textContent = formatNumber(results.alcoholMl);
     alcoholGramsDisplay.textContent = formatNumber(results.alcoholGrams);
     waterMlDisplay.textContent = formatNumber(results.waterMl);
     waterMassDisplay.textContent = formatNumber(results.waterMass);
 
-    // Calculate and display total result
-    let totalText = '';
-    switch (mode) {
-        case 'totalVolume':
-            totalText = `${formatNumber(inputValue)} ml of 70% alcohol`;
-            break;
-        case 'totalMass':
-            totalText = `${formatNumber(inputValue)} g of 70% alcohol`;
-            break;
-        case 'alcoholMass':
-        case 'alcoholVolume':
-        case 'waterMass':
-            const totalMl = results.alcoholMl + results.waterMl;
-            const totalGrams = results.alcoholGrams + results.waterMass;
-            totalText = `${formatNumber(totalMl)} ml (${formatNumber(totalGrams)} g) of 70% alcohol`;
-            break;
-    }
-    totalResultDisplay.textContent = totalText;
+    const totalMl = results.alcoholMl + results.waterMl;
+    const totalGrams = results.alcoholGrams + results.waterMass;
 
-    // Show results section
-    resultsSection.style.display = 'block';
-    resultsSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    totalResultDisplay.textContent = formatNumber(totalMl);
+    totalMassResultDisplay.textContent = formatNumber(totalGrams);
+
+    updateMixRatio(results.alcoholMl, results.waterMl);
+
+    resultsSection.hidden = false;
+    resultsSection.classList.remove('is-visible');
+    void resultsSection.offsetWidth; // restart the entrance animation
+    resultsSection.classList.add('is-visible');
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    resultsSection.scrollIntoView({
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+        block: 'nearest'
+    });
 }
 
-// Add some helper functions for better UX
+function updateMixRatio(alcoholMl, waterMl) {
+    const totalMl = alcoholMl + waterMl;
+    const alcoholShare = totalMl > 0 ? (alcoholMl / totalMl) * 100 : 0;
+    const waterShare = 100 - alcoholShare;
+
+    mixAlcoholBar.style.width = alcoholShare + '%';
+    mixWaterBar.style.width = waterShare + '%';
+    mixAlcoholPct.textContent = Math.round(alcoholShare) + '%';
+    mixWaterPct.textContent = Math.round(waterShare) + '%';
+}
+
+function showError(message) {
+    hideResults();
+    inputError.textContent = message;
+    inputError.hidden = false;
+    inputValue.setAttribute('aria-invalid', 'true');
+    inputValue.focus();
+}
+
+function clearError() {
+    inputError.hidden = true;
+    inputError.textContent = '';
+    inputValue.removeAttribute('aria-invalid');
+}
+
+function hideResults() {
+    resultsSection.hidden = true;
+    resultsSection.classList.remove('is-visible');
+}
+
 function clearResults() {
-    resultsSection.style.display = 'none';
+    hideResults();
     inputValue.value = '';
+    clearError();
     inputValue.focus();
 }
 

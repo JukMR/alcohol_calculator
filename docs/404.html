@@ -4,28 +4,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Page Not Found - Alcohol Calculator</title>
+    <meta name="description" content="The page you were looking for could not be found.">
+    <meta name="theme-color" content="#eef2f6" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#070d14" media="(prefers-color-scheme: dark)">
+    <title>Page Not Found · Alcohol Calculator</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
 
 <body>
-    <div class="container">
-        <header>
-            <h1>404 - Page Not Found</h1>
-            <p class="subtitle">The page you're looking for doesn't exist</p>
+    <div class="page">
+        <header class="hero">
+            <p class="brand">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 3h6M10 3v5.2L5.4 17a2.5 2.5 0 0 0 2.2 3.5h8.8a2.5 2.5 0 0 0 2.2-3.5L14 8.2V3" />
+                        <path d="M7.5 14h9" />
+                    </svg>
+                </span>
+                Dilution Lab
+            </p>
+            <h1>Alcohol Calculator</h1>
+            <p class="subtitle">Dilute 96% alcohol to a 70% solution.</p>
         </header>
 
-        <main>
-            <div style="text-align: center; padding: 60px 30px; background: white; border-radius: 20px;">
-                <h2>Oops! Something went wrong</h2>
-                <p style="margin: 20px 0; color: #718096;">The page you requested could not be found.</p>
-                <a href="index.html" class="calculate-btn"
-                    style="display: inline-block; text-decoration: none; margin-top: 20px;">
-                    Go to Calculator
-                </a>
-            </div>
+        <main class="calculator">
+            <section class="not-found" aria-labelledby="not-found-title">
+                <p class="not-found-code" aria-hidden="true">404</p>
+                <h2 id="not-found-title">That page has evaporated</h2>
+                <p class="not-found-copy">The page you requested could not be found. Head back to the calculator and
+                    finish your dilution.</p>
+                <a href="index.html" class="calculate-btn">Back to the calculator</a>
+            </section>
         </main>
+
+        <footer class="footer">
+            <p>Based on the <a href="https://github.com/JukMR/alcohol_calculator" target="_blank"
+                    rel="noopener noreferrer">open-source Python Alcohol Calculator</a>.</p>
+        </footer>
     </div>
 </body>
 
